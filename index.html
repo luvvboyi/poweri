@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODE BREAK - Os Melhores Recursos Gratuitos</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;700&display=swap">
+    <style>
+        :root {
+            --neon-pink: #ff2d95;
+            --neon-blue: #0ff0fc;
+            --neon-green: #39ff14;
+            --neon-yellow: #fff01f;
+            --dark-bg: #0a0a16;
+            --darker-bg: #050510;
+            --card-bg: #111128;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 45, 149, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(15, 240, 252, 0.1) 0%, transparent 20%),
+                linear-gradient(to bottom, #0a0a16, #050510);
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--neon-pink);
+            box-shadow: 0 5px 15px rgba(255, 45, 149, 0.3);
+        }
+        
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                rgba(255, 255, 255, 0.03) 50%, 
+                rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .glitch {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            position: relative;
+            color: var(--neon-blue);
+            text-shadow: 
+                3px 3px 0 var(--neon-pink),
+                -3px -3px 0 var(--neon-green);
+            letter-spacing: 4px;
+            animation: glitch-skew 4s infinite;
+            z-index: 2;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            animation: glitch-anim 5s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+            transform: translate(-5px, -3px);
+            color: var(--neon-pink);
+            opacity: 0.8;
+        }
+        
+        .glitch::after {
+            animation: glitch-anim2 4s infinite;
+            clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+            transform: translate(5px, 3px);
+            color: var(--neon-green);
+            opacity: 0.8;
+        }
+        
+        @keyframes glitch-anim {
+            0%, 100% { transform: translate(0); }
+          20% { transform: translate(-5px, 3px); }
+          40% { transform: translate(-5px, -3px); }
+          60% { transform: translate(5px, 3px); }
+          80% { transform: translate(5px, -3px); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0%, 100% { transform: translate(0); }
+          10% { transform: translate(10px, 0); }
+          30% { transform: translate(-5px, 5px); }
+          50% { transform: translate(5px, -5px); }
+          70% { transform: translate(-10px, 0); }
+          90% { transform: translate(0, -5px); }
+        }
+        
+        @keyframes glitch-skew {
+          0%, 40%, 44%, 60%, 64%, 80%, 84%, 100% { transform: skew(0deg); }
+          42% { transform: skew(3deg); }
+          62% { transform: skew(-3deg); }
+          82% { transform: skew(2deg); }
+        }
+        
+        .subtitle {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 10px var(--neon-yellow);
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.7; }
+        }
+        
+        .cyberpunk-btn {
+            background-color: transparent;
+            color: var(--neon-pink);
+            border: 2px solid var(--neon-pink);
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-family: 'Press Start 2P', cursive;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.3s;
+            cursor: pointer;
+            margin: 10px 5px;
+            outline: none;
+            box-shadow: 0 0 10px var(--neon-pink);
+            z-index: 1;
+        }
+        
+        .cyberpunk-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-pink);
+            transition: all 0.3s;
+            z-index: -1;
+        }
+        
+        .cyberpunk-btn:hover::before {
+            left: 0;
+        }
+        
+        .cyberpunk-btn:hover {
+            color: black;
+            box-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            padding: 15px;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+            background-color: rgba(15, 240, 252, 0.05);
+        }
+        
+        .category {
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .category h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green);
+            display: inline-block;
+            padding: 8px 20px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 15px var(--neon-green);
+            background-color: rgba(57, 255, 20, 0.1);
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+          0% { box-shadow: 0 0 10px var(--neon-green); }
+          50% { box-shadow: 0 0 20px var(--neon-green); }
+          100% { box-shadow: 0 0 10px var(--neon-green); }
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--neon-blue);
+            border-radius: 0;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(15, 240, 252, 0.3);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(15, 240, 252, 0.1), transparent);
+            z-index: 0;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(15, 240, 252, 0.5);
+            border-color: var(--neon-pink);
+        }
+        
+        .card h3 {
+            color: var(--neon-yellow);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            font-family: 'Press Start 2P', cursive;
+            text-shadow: 0 0 5px var(--neon-yellow);
+        }
+        
+        .card p {
+            color: #ccc;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .card a {
+            display: inline-block;
+            color: var(--neon-pink);
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+        }
+        
+        .card a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: var(--neon-pink);
+            bottom: -4px;
+            left: 0;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s;
+            box-shadow: 0 0 5px var(--neon-pink);
+        }
+        
+        .card a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .tag {
+            display: inline-block;
+            background-color: rgba(255, 45, 149, 0.2);
+            color: var(--neon-pink);
+            padding: 5px 10px;
+            border-radius: 0;
+            font-size: 0.7rem;
+            margin-top: 15px;
+            border: 1px solid var(--neon-pink);
+            font-family: 'Press Start 2P', cursive;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            border-top: 3px solid var(--neon-pink);
+            color: var(--neon-blue);
+            font-size: 0.9rem;
+            font-family: 'Press Start 2P', cursive;
+            text-shadow: 0 0 5px var(--neon-blue);
+            box-shadow: 0 -5px 15px rgba(255, 45, 149, 0.3);
+        }
+        
+        .grid-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(to right, rgba(15, 240, 252, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 240, 252, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: -1;
+            animation: grid-move 20s infinite linear;
+        }
+        
+        @keyframes grid-move {
+          0% { background-position: 0 0; }
+          100% { background-position: 30px 30px; }
+        }
+        
+        @media (max-width: 768px) {
+            .glitch {
+                font-size: 2.5rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cyberpunk-btn {
+                margin: 8px 0;
+                width: 90%;
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+            
+            .category h2 {
+                font-size: 1.2rem;
+            }
+        }
+        
+        .marquee {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            box-sizing: border-box;
+            background-color: rgba(255, 45, 149, 0.2);
+            padding: 10px 0;
+            border-top: 2px solid var(--neon-pink);
+            border-bottom: 2px solid var(--neon-pink);
+            margin: 20px 0;
+        }
+        
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 25s linear infinite;
+            color: var(--neon-yellow);
+            font-family: 'Press Start 2P', cursive;
+            text-shadow: 0 0 5px var(--neon-yellow);
+            font-size: 0.9rem;
+        }
+        
+        @keyframes marquee {
+            0%   { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+        
+        .crt-effect::after {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.1);
+            opacity: 0.2;
+            z-index: 999;
+            pointer-events: none;
+            animation: flicker 0.15s infinite;
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 0.1; }
+            5% { opacity: 0.1; }
+            6% { opacity: 0; }
+            7% { opacity: 0.1; }
+            8% { opacity: 0; }
+            9% { opacity: 0.1; }
+            10% { opacity: 0; }
+            20% { opacity: 0.1; }
+            50% { opacity: 0.1; }
+            85% { opacity: 0.1; }
+            100% { opacity: 0.1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-effect"></div>
+    <div class="grid-animation"></div>
+    
+    <div class="container">
+        <header>
+            <div class="scanlines"></div>
+            <div class="glitch-wrapper">
+                <h1 class="glitch" data-text="CODE BREAK">CODE BREAK</h1>
+            </div>
+            <p class="subtitle">OS MELHORES RECURSOS GRATUITOS DA INTERNET</p>
+        </header>
+        
+        <div class="marquee">
+            <span>>>> ACESSO LIVRE >>> SEM TOR >>> 100% FUNCIONAL >>> ATUALIZADO 2025 >>> OS MELHORES SITES >>> IA >>> JOGOS >>> FERRAMENTAS >>> PROMPTS >>></span>
+        </div>
+        
+        <div class="nav-container">
+            <button class="cyberpunk-btn" onclick="scrollToSection('ia')">FERRAMENTAS DE IA</button>
+            <button class="cyberpunk-btn" onclick="scrollToSection('jogos')">JOGOS GRÁTIS</button>
+            <button class="cyberpunk-btn" onclick="scrollToSection('produtividade')">PRODUTIVIDADE</button>
+            <button class="cyberpunk-btn" onclick="scrollToSection('prompts')">PROMPTS PODEROSOS</button>
+            <button class="cyberpunk-btn" onclick="scrollToSection('desenvolvimento')">DESENVOLVIMENTO</button>
+        </div>
+        
+        <section id="ia" class="category">
+            <h2>FERRAMENTAS DE IA</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>DEEPSEEK CHAT</h3>
+                    <p>IA conversacional avançada com suporte a contexto longo e upload de arquivos. Uma das melhores alternativas gratuitas.</p>
+                    <a href="https://www.deepseek.com" target="_blank">ACESSAR >>></a>
+                    <div class="tag">IA CONVERSACIONAL</div>
+                </div>
+                
+                <div class="card">
+                    <h3>LEONARDO.AI</h3>
+                    <p>Geração de imagens em alta qualidade com modelos profissionais. Ideal para concept art e designs impressionantes.</p>
+                    <a href="https://leonardo.ai" target="_blank">ACESSAR >>></a>
+                    <div class="tag">GERAÇÃO DE IMAGENS</div>
+                </div>
+                
+                <div class="card">
+                    <h3>FOOOCUS</h3>
+                    <p>Interface simplificada para geração de imagens estilo Midjourney. Fácil de usar e com resultados incríveis.</p>
+                    <a href="https://github.com/lllyasviel/Fooocus" target="_blank">ACESSAR >>></a>
+                    <div class="tag">IMAGENS AI</div>
+                </div>
+                
+                <div class="card">
+                    <h3>KIMI CHAT</h3>
+                    <p>IA chinesa poderosa com capacidade de análise de documentos longos e menos restrições que outros modelos.</p>
+                    <a href="https://kimi.moonshot.cn" target="_blank">ACESSAR >>></a>
+                    <div class="tag">IA CONVERSACIONAL</div>
+                </div>
+                
+                <div class="card">
+                    <h3>PERPLEXITY AI</h3>
+                    <p>Motor de busca com IA que fornece respostas com fontes citadas. Ideal para pesquisas aprofundadas.</p>
+                    <a href="https://www.perplexity.ai" target="_blank">ACESSAR >>></a>
+                    <div class="tag">BUSCA COM IA</div>
+                </div>
+                
+                <div class="card">
+                    <h3>ELEVENLABS</h3>
+                    <p>Geração de voz ultra-realista com opções gratuitas. Perfeito para narrações e conteúdo em áudio.</p>
+                    <a href="https://elevenlabs.io" target="_blank">ACESSAR >>></a>
+                    <div class="tag">VOZ AI</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="jogos" class="category">
+            <h2>JOGOS GRÁTIS</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>STEAMDB FREE GAMES</h3>
+                    <p>Lista completa de todos os jogos gratuitos disponíveis na Steam, incluindo promoções temporárias.</p>
+                    <a href="https://steamdb.info/upcoming/free/" target="_blank">ACESSAR >>></a>
+                    <div class="tag">PLATAFORMA</div>
+                </div>
+                
+                <div class="card">
+                    <h3>EPIC GAMES STORE</h3>
+                    <p>Jogos grátis semanais. Toda quinta-feira um novo jogo gratuito para adicionar permanentemente à sua biblioteca.</p>
+                    <a href="https://store.epicgames.com/pt-BR/free-games" target="_blank">ACESSAR >>></a>
+                    <div class="tag">PLATAFORMA</div>
+                </div>
+                
+                <div class="card">
+                    <h3>GOG</h3>
+                    <p>Periodicamente oferece jogos clássicos gratuitos para manter para sempre em sua biblioteca.</p>
+                    <a href="https://www.gog.com" target="_blank">ACESSAR >>></a>
+                    <div class="tag">PLATAFORMA</div>
+                </div>
+                
+                <div class="card">
+                    <h3>ITCH.IO FREE GAMES</h3>
+                    <p>Milhares de jogos indie experimentais e inovadores, muitos deles completamente gratuitos.</p>
+                    <a href="https://itch.io/games/free" target="_blank">ACESSAR >>></a>
+                    <div class="tag">INDIE</div>
+                </div>
+                
+                <div class="card">
+                    <h3>PROTONDB</h3>
+                    <p>Verifique a compatibilidade de jogos no Linux/Steam Deck antes de baixar.</p>
+                    <a href="https://www.protondb.com" target="_blank">ACESSAR >>></a>
+                    <div class="tag">COMPATIBILIDADE</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="produtividade" class="category">
+            <h2>PRODUTIVIDADE</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>NOTION</h3>
+                    <p>Workspace tudo-em-um para notas, tarefas, bancos de dados e colaboração em equipe.</p>
+                    <a href="https://www.notion.so" target="_blank">ACESSAR >>></a>
+                    <div class="tag">ORGANIZAÇÃO</div>
+                </div>
+                
+                <div class="card">
+                    <h3>CANVA</h3>
+                    <p>Ferramenta de design gráfico com milhares de templates para criar conteúdo visual impressionante.</p>
+                    <a href="https://www.canva.com" target="_blank">ACESSAR >>></a>
+                    <div class="tag">DESIGN</div>
+                </div>
+                
+                <div class="card">
+                    <h3>KDENLIVE</h3>
+                    <p>Editor de vídeo open-source e profissional com recursos avançados de edição.</p>
+                    
